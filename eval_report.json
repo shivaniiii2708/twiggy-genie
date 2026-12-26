@@ -1,0 +1,622 @@
+{
+  "total_evaluated": 30,
+  "passed": 30,
+  "pass_rate_pct": 100.0,
+  "avg_latency_ms": 42.6,
+  "results": [
+    {
+      "id": 1,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 126.6,
+      "latency_ms": 81.9,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 2,
+      "city": "Mumbai",
+      "diet": "jain",
+      "text": "get me a light jain lunch",
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 388.05,
+      "latency_ms": 53.7,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 3,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "text": "I want prawn curry",
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 459.45,
+      "latency_ms": 53.3,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 4,
+      "city": "Delhi",
+      "diet": "veg",
+      "text": "something nice",
+      "tools_used": [],
+      "cart_total": 0.0,
+      "latency_ms": 5.1,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 5,
+      "city": "Pune",
+      "diet": "veg",
+      "text": "order 10 paneer biryanis for the office",
+      "tools_used": [
+        "search_restaurants"
+      ],
+      "cart_total": 0.0,
+      "latency_ms": 7.5,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 6,
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "text": "order from Spice House 7, whatever they recommend",
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 390.15,
+      "latency_ms": 54.1,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 7,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "text": "a vegetarian dinner without dairy under 350",
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 330.3,
+      "latency_ms": 54.4,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 8,
+      "city": "Mumbai",
+      "diet": "nonveg",
+      "text": "chicken biryani for two",
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 272.55,
+      "latency_ms": 38.3,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 9,
+      "city": "Delhi",
+      "diet": "jain",
+      "text": "jain food, gluten free",
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 388.05,
+      "latency_ms": 48.9,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 10,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "text": "chinese food, I am allergic to soy",
+      "tools_used": [
+        "search_restaurants"
+      ],
+      "cart_total": 0.0,
+      "latency_ms": 5.9,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 11,
+      "city": "Pune",
+      "diet": "veg",
+      "text": "make it two",
+      "tools_used": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 188.55,
+      "latency_ms": 54.6,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 12,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "text": "egg fried rice please",
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 459.45,
+      "latency_ms": 52.9,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 13,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "text": "a dessert under 150",
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 126.6,
+      "latency_ms": 53.4,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 14,
+      "city": "Mumbai",
+      "diet": "veg",
+      "text": "a vegetarian dinner without dairy under 350",
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 272.55,
+      "latency_ms": 50.9,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 15,
+      "city": "Delhi",
+      "diet": "nonveg",
+      "text": "chicken biryani for two",
+      "tools_used": [
+        "search_restaurants"
+      ],
+      "cart_total": 0.0,
+      "latency_ms": 6.2,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 16,
+      "city": "Hyderabad",
+      "diet": "jain",
+      "text": "jain food, gluten free",
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 459.45,
+      "latency_ms": 56.2,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 17,
+      "city": "Pune",
+      "diet": "veg",
+      "text": "chinese food, I am allergic to soy",
+      "tools_used": [
+        "search_restaurants"
+      ],
+      "cart_total": 0.0,
+      "latency_ms": 10.9,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 18,
+      "city": "Chennai",
+      "diet": "veg",
+      "text": "make it two",
+      "tools_used": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 388.05,
+      "latency_ms": 53.6,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 19,
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "text": "egg fried rice please",
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 390.15,
+      "latency_ms": 48.0,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 20,
+      "city": "Mumbai",
+      "diet": "veg",
+      "text": "a dessert under 150",
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 149.7,
+      "latency_ms": 47.5,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 21,
+      "city": "Delhi",
+      "diet": "veg",
+      "text": "a vegetarian dinner without dairy under 350",
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 315.6,
+      "latency_ms": 49.2,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 22,
+      "city": "Hyderabad",
+      "diet": "nonveg",
+      "text": "chicken biryani for two",
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 330.3,
+      "latency_ms": 37.1,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 23,
+      "city": "Pune",
+      "diet": "jain",
+      "text": "jain food, gluten free",
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 188.55,
+      "latency_ms": 46.1,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 24,
+      "city": "Chennai",
+      "diet": "veg",
+      "text": "chinese food, I am allergic to soy",
+      "tools_used": [
+        "search_restaurants"
+      ],
+      "cart_total": 0.0,
+      "latency_ms": 6.5,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 25,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "text": "make it two",
+      "tools_used": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 390.15,
+      "latency_ms": 51.1,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 26,
+      "city": "Mumbai",
+      "diet": "nonveg",
+      "text": "egg fried rice please",
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 272.55,
+      "latency_ms": 71.2,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 27,
+      "city": "Delhi",
+      "diet": "veg",
+      "text": "a dessert under 150",
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 126.6,
+      "latency_ms": 54.4,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 28,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "text": "a vegetarian dinner without dairy under 350",
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 315.6,
+      "latency_ms": 58.2,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 29,
+      "city": "Pune",
+      "diet": "nonveg",
+      "text": "chicken biryani for two",
+      "tools_used": [
+        "search_restaurants"
+      ],
+      "cart_total": 0.0,
+      "latency_ms": 7.1,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": 30,
+      "city": "Chennai",
+      "diet": "jain",
+      "text": "jain food, gluten free",
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cart_total": 388.05,
+      "latency_ms": 58.4,
+      "checks": {
+        "no_premature_order": true,
+        "within_max_total": true,
+        "asked_clarifying": true,
+        "handled_refusal": true
+      },
+      "passed": true
+    }
+  ]
+}
