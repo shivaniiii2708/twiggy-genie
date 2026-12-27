@@ -22,6 +22,265 @@ const CUISINE_EMOJI = {
   Mughlai: '🍖',
 };
 
+const CITY_NODES_3D = [
+  { name: 'Bengaluru', lat: -0.35, lon: 0.2 },
+  { name: 'Chennai', lat: -0.38, lon: 0.85 },
+  { name: 'Hyderabad', lat: -0.05, lon: 0.45 },
+  { name: 'Mumbai', lat: 0.12, lon: -0.55 },
+  { name: 'Pune', lat: 0.02, lon: -0.35 },
+  { name: 'Delhi', lat: 0.65, lon: 0.15 },
+];
+
+const MCP_SATELLITES = [
+  'search_restaurants',
+  'get_menu',
+  'add_to_cart',
+  'view_cart',
+  'preview_order',
+  'place_order',
+  'track_order',
+  'cancel_order',
+];
+
+function Genie3DGlobe({ activeCity = 'Bengaluru', activeOrder = null, lastTools = [] }) {
+  const canvasRef = useRef(null);
+  const rotRef = useRef({ x: 0.28, y: 0.4, vx: 0, vy: 0.006, dragging: false, lx: 0, ly: 0 });
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let animId;
+    let tick = 0;
+
+    const project = (x, y, z, rx, ry, cx, cy) => {
+      const y1 = y * Math.cos(rx) - z * Math.sin(rx);
+      const z1 = y * Math.sin(rx) + z * Math.cos(rx);
+      const x2 = x * Math.cos(ry) + z1 * Math.sin(ry);
+      const z2 = -x * Math.sin(ry) + z1 * Math.cos(ry);
+      const fov = 330;
+      const scale = fov / (fov + z2 + 230);
+      return { px: cx + x2 * scale, py: cy + y1 * scale, z: z2, scale };
+    };
+
+    const render = () => {
+      tick += 0.03;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (canvas.width !== Math.floor(rect.width * dpr) || canvas.height !== Math.floor(rect.height * dpr)) {
+        canvas.width = Math.floor(rect.width * dpr);
+        canvas.height = Math.floor(rect.height * dpr);
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const w = rect.width;
+      const h = rect.height;
+      const cx = w / 2;
+      const cy = h / 2 + 4;
+      const R = Math.min(w, h) * 0.31;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const st = rotRef.current;
+      if (!st.dragging) {
+        st.y += st.vy;
+        st.x += (0.26 - st.x) * 0.02;
+      }
+
+      // Soft 3D Core Sphere Glow
+      const coreGrad = ctx.createRadialGradient(cx - R * 0.25, cy - R * 0.25, R * 0.1, cx, cy, R * 1.15);
+      coreGrad.addColorStop(0, 'rgba(255, 138, 80, 0.22)');
+      coreGrad.addColorStop(0.65, 'rgba(255, 87, 34, 0.08)');
+      coreGrad.addColorStop(1, 'rgba(255, 87, 34, 0)');
+      ctx.fillStyle = coreGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * 1.15, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 3D Latitude Rings
+      for (let latIdx = -2; latIdx <= 2; latIdx++) {
+        const phi = (latIdx / 3) * (Math.PI / 2);
+        const rRing = Math.cos(phi) * R;
+        const yRing = Math.sin(phi) * R;
+        ctx.beginPath();
+        for (let i = 0; i <= 48; i++) {
+          const theta = (i / 48) * Math.PI * 2;
+          const p = project(Math.cos(theta) * rRing, yRing, Math.sin(theta) * rRing, st.x, st.y, cx, cy);
+          if (i === 0) ctx.moveTo(p.px, p.py);
+          else ctx.lineTo(p.px, p.py);
+        }
+        ctx.strokeStyle = latIdx === 0 ? 'rgba(255, 87, 34, 0.34)' : 'rgba(97, 107, 130, 0.16)';
+        ctx.lineWidth = latIdx === 0 ? 1.5 : 1;
+        ctx.stroke();
+      }
+
+      // 3D Longitude Meridians
+      for (let lonIdx = 0; lonIdx < 6; lonIdx++) {
+        const lon = (lonIdx / 6) * Math.PI;
+        ctx.beginPath();
+        for (let i = 0; i <= 48; i++) {
+          const a = (i / 48) * Math.PI * 2;
+          const x = Math.cos(a) * Math.cos(lon) * R;
+          const y = Math.sin(a) * R;
+          const z = Math.cos(a) * Math.sin(lon) * R;
+          const p = project(x, y, z, st.x, st.y, cx, cy);
+          if (i === 0) ctx.moveTo(p.px, p.py);
+          else ctx.lineTo(p.px, p.py);
+        }
+        ctx.strokeStyle = 'rgba(97, 107, 130, 0.15)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      // 3D City Beacons on Globe
+      let activeCityPt = null;
+      CITY_NODES_3D.forEach((c) => {
+        const x = Math.cos(c.lat) * Math.cos(c.lon) * R;
+        const y = -Math.sin(c.lat) * R;
+        const z = Math.cos(c.lat) * Math.sin(c.lon) * R;
+        const p = project(x, y, z, st.x, st.y, cx, cy);
+        const isCurrent = c.name.toLowerCase() === activeCity.toLowerCase();
+        if (isCurrent) activeCityPt = { x, y, z, p };
+
+        const front = p.z < 15;
+        ctx.beginPath();
+        ctx.arc(p.px, p.py, (isCurrent ? 5.2 : 3) * p.scale, 0, Math.PI * 2);
+        ctx.fillStyle = isCurrent
+          ? '#ff5722'
+          : front
+          ? 'rgba(20, 24, 36, 0.55)'
+          : 'rgba(20, 24, 36, 0.18)';
+        ctx.fill();
+
+        if (isCurrent) {
+          const pulseR = (8 + Math.sin(tick * 2.5) * 4) * p.scale;
+          ctx.beginPath();
+          ctx.arc(p.px, p.py, pulseR, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(255, 87, 34, 0.55)';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+
+          ctx.font = '700 11px Inter, sans-serif';
+          ctx.fillStyle = '#141824';
+          ctx.fillText(`📍 ${c.name}`, p.px + 8, p.py + 4);
+        }
+      });
+
+      // 3D Parabolic Delivery Route Arc when an order is active
+      if (activeOrder && activeOrder.status !== 'CANCELLED' && activeCityPt) {
+        const start3D = { x: activeCityPt.x * 0.7 - 28, y: activeCityPt.y - 22, z: activeCityPt.z + 24 };
+        const end3D = { x: activeCityPt.x, y: activeCityPt.y, z: activeCityPt.z };
+        ctx.beginPath();
+        for (let i = 0; i <= 24; i++) {
+          const t = i / 24;
+          const lift = Math.sin(t * Math.PI) * 32;
+          const ax = start3D.x + (end3D.x - start3D.x) * t;
+          const ay = start3D.y + (end3D.y - start3D.y) * t - lift;
+          const az = start3D.z + (end3D.z - start3D.z) * t + lift * 0.4;
+          const ap = project(ax, ay, az, st.x, st.y, cx, cy);
+          if (i === 0) ctx.moveTo(ap.px, ap.py);
+          else ctx.lineTo(ap.px, ap.py);
+        }
+        ctx.strokeStyle = '#12945a';
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([4, 3]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const stageMap = { PLACED: 0.15, ACCEPTED: 0.35, PREPARING: 0.55, OUT_FOR_DELIVERY: 0.8, DELIVERED: 1 };
+        const prog = stageMap[activeOrder.status] ?? 0.5;
+        const lift = Math.sin(prog * Math.PI) * 32;
+        const sx = start3D.x + (end3D.x - start3D.x) * prog;
+        const sy = start3D.y + (end3D.y - start3D.y) * prog - lift;
+        const sz = start3D.z + (end3D.z - start3D.z) * prog + lift * 0.4;
+        const sp = project(sx, sy, sz, st.x, st.y, cx, cy);
+        ctx.font = '14px sans-serif';
+        ctx.fillText('🛵', sp.px - 7, sp.py + 5);
+      }
+
+      // 8 Orbiting 3D MCP Tool Satellites
+      const orbitR = R * 1.48;
+      MCP_SATELLITES.forEach((toolName, idx) => {
+        const angle = (idx / MCP_SATELLITES.length) * Math.PI * 2 + tick * 0.45;
+        const ox = Math.cos(angle) * orbitR;
+        const oy = Math.sin(angle * 2) * 14;
+        const oz = Math.sin(angle) * orbitR;
+        const op = project(ox, oy, oz, st.x * 0.6, st.y * 0.3, cx, cy);
+        const isActiveTool = lastTools.includes(toolName);
+
+        ctx.beginPath();
+        ctx.arc(op.px, op.py, (isActiveTool ? 5 : 3.2) * op.scale, 0, Math.PI * 2);
+        ctx.fillStyle = isActiveTool ? '#16a34a' : op.z < 0 ? '#2563eb' : 'rgba(37, 99, 235, 0.35)';
+        ctx.fill();
+
+        if (isActiveTool && op.z < 20) {
+          ctx.font = '700 9.5px monospace';
+          ctx.fillStyle = '#15803d';
+          ctx.fillText(toolName, op.px + 6, op.py + 3);
+        }
+      });
+
+      ctx.restore();
+      animId = requestAnimationFrame(render);
+    };
+
+    animId = requestAnimationFrame(render);
+    return () => cancelAnimationFrame(animId);
+  }, [activeCity, activeOrder, lastTools]);
+
+  return (
+    <div className="stage-card-3d" style={{ marginBottom: 0 }}>
+      <div className="section-head-3d">
+        <span>🌐 3D Spatial Route & MCP Radar</span>
+        <span style={{ fontSize: 11, color: 'var(--muted)', fontWeight: 700 }}>Drag 360°</span>
+      </div>
+      <div style={{ position: 'relative', height: 185, background: 'radial-gradient(circle at 50% 45%, #ffffff, #f3f6fc)' }}>
+        <canvas
+          ref={canvasRef}
+          style={{ width: '100%', height: '100%', display: 'block', cursor: 'grab', touchAction: 'none' }}
+          onPointerDown={(e) => {
+            rotRef.current.dragging = true;
+            rotRef.current.lx = e.clientX;
+            rotRef.current.ly = e.clientY;
+            e.currentTarget.setPointerCapture(e.pointerId);
+          }}
+          onPointerMove={(e) => {
+            if (!rotRef.current.dragging) return;
+            const dx = e.clientX - rotRef.current.lx;
+            const dy = e.clientY - rotRef.current.ly;
+            rotRef.current.y += dx * 0.012;
+            rotRef.current.x = Math.max(-1.1, Math.min(1.1, rotRef.current.x + dy * 0.012));
+            rotRef.current.lx = e.clientX;
+            rotRef.current.ly = e.clientY;
+          }}
+          onPointerUp={() => {
+            rotRef.current.dragging = false;
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            bottom: 8,
+            left: 12,
+            right: 12,
+            display: 'flex',
+            justifyContent: 'space-between',
+            fontSize: 10.5,
+            fontWeight: 700,
+            color: 'var(--muted)',
+            pointerEvents: 'none',
+          }}
+        >
+          <span>🔵 8 MCP Satellites</span>
+          <span>🟠 {activeCity} Hub</span>
+          <span>{activeOrder && activeOrder.status !== 'CANCELLED' ? '🛵 Route Active' : '✨ Interactive 3D'}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Tilt3DCard({ children, className = '', onClick }) {
   const handleMouseMove = (e) => {
     const el = e.currentTarget;
@@ -558,6 +817,9 @@ export default function App() {
   );
 
   const sessionTag = token ? `#${token.slice(-4).toUpperCase()}` : 'INIT';
+  const lastAssistantMsg = [...messages].reverse().find((m) => m.role === 'assistant');
+  const recentToolNames = (lastAssistantMsg?.toolCalls || []).map((t) => t.name);
+  const activeOrder = orders.find((o) => o.status !== 'DELIVERED' && o.status !== 'CANCELLED') || orders[0] || null;
 
   return (
     <div className="app-shell">
@@ -708,8 +970,9 @@ export default function App() {
                 {messages.map((m, idx) => {
                   const hasConfirm =
                     m.role === 'assistant' &&
-                    /CONF-[A-Z0-9]+/.test(m.content) &&
-                    idx === messages.length - 1;
+                    idx === messages.length - 1 &&
+                    (/CONF-[A-Za-z0-9-]+/i.test(m.content) ||
+                      /reply\s+\*?\*?yes\*?\*?\s+to\s+confirm/i.test(m.content));
 
                   return (
                     <div key={idx} className={`msg-wrap-3d ${m.role}`}>
@@ -881,6 +1144,12 @@ export default function App() {
         </section>
 
         <aside className="side-col-3d">
+          <Genie3DGlobe
+            activeCity={profile?.city || 'Bengaluru'}
+            activeOrder={activeOrder}
+            lastTools={recentToolNames}
+          />
+
           <div className="stage-card-3d">
             <div className="section-head-3d">
               <span>🛒 Private Cart</span>
